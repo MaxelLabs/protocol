@@ -9,9 +9,9 @@ type: index
 
 | Category | Count |
 | --- | --- |
-| Reference | 4 |
+| Reference | 5 |
 | Architecture | 1 |
-| Guides | 0 |
+| Guides | 1 |
 
 ---
 
@@ -46,4 +46,6 @@ type: index
 
 ## Guides
 
-Empty.
+| File | Path |
+| --- | --- |
+| nexus-design-reference.md | [guides/nexus-desigin-reference.md](guides/nexus-desigin-reference.md) |
