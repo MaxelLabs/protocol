@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "title": "Space Shooter",
+    "author": "AI Architect",
+    "engine": "galacean"
+  },
+  "scene": {
+    "entities": [
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440000",
+        "name": "Player",
+        "components": [
+          {
+            "type": "Transform",
+            "data": {
+              "position": [0, 1.5, 0],
+              "rotation": { "x": 0, "y": 45, "z": 0 },
+              "scale": [1, 1, 1]
+            }
+          },
+          {
+            "type": "Visual",
+            "data": {
+              "type": "Mesh",
+              "asset": "assets/models/ship.glb",
+              "color": "#3498DB",
+              "bloom": true
+            }
+          },
+          {
+            "type": "Script",
+            "data": {
+              "name": "PlayerController",
+              "properties": {
+                "speed": 5.0,
+                "fireRate": 0.2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440001",
+        "name": "Enemy",
+        "components": [
+          {
+            "type": "Transform",
+            "data": { "position": [5, 2, -10] }
+          },
+          {
+            "type": "Visual",
+            "data": {
+              "type": "Sprite",
+              "asset": "assets/sprites/enemy.png",
+              "color": "nexus.accent"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "elements": [
+      {
+        "id": "hp-bar",
+        "slot": "TOP_LEFT",
+        "content": {
+          "component": "Progress",
+          "props": {
+            "valueBind": "player.hp",
+            "indicator": "hp-indicator"
+          }
+        }
+      },
+      {
+        "slot": "TOP_RIGHT",
+        "content": {
+          "component": "Badge",
+          "props": { "textBind": "Score: {game.score}" }
+        }
+      },
+      {
+        "slot": "BOTTOM_CENTER",
+        "content": {
+          "component": "IconButton",
+          "props": {
+            "icon": "i-nexus:fire",
+            "text": "Fire",
+            "variant": "solid",
+            "size": "large",
+            "disabled": false,
+            "action": "onFire"
+          }
+        }
+      },
+      {
+        "slot": "TOP_CENTER",
+        "content": {
+          "component": "ToggleGroup",
+          "props": {
+            "valueBind": "game.weapon",
+            "type": "single",
+            "items": [
+              { "value": "laser", "icon": "i-nexus:laser", "variant": "icon" },
+              { "value": "missile", "icon": "i-nexus:missile", "variant": "icon" },
+              { "value": "bomb", "icon": "i-nexus:bomb", "variant": "icon" }
+            ],
+            "disabled": false,
+            "onChange": "onWeaponChange"
+          }
+        }
+      },
+      {
+        "slot": "OVERLAY",
+        "content": {
+          "component": "Dialog",
+          "props": {
+            "title": "Game Paused",
+            "content": "Press ESC to resume",
+            "openBind": "game.paused",
+            "modal": true,
+            "onClose": "onResume"
+          }
+        }
+      }
+    ]
+  }
+}
