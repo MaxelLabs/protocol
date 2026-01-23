@@ -29,16 +29,19 @@ jobs:
           ALIST_PASS: ${{ secrets.ALIST_PASS }}
           ALIST_PATH: ${{ secrets.ALIST_PATH }}
         run: |
+          # Debug: print constructed URL (credentials masked)
+          echo "Target: ${ALIST_URL}/dav${ALIST_PATH}/"
+
           # Upload game-schema.json
-          curl -X PUT \
+          curl -f -X PUT \
             -u "${ALIST_USER}:${ALIST_PASS}" \
             -T dist/game-schema.json \
-            "${ALIST_URL}/dav${ALIST_PATH}/game-schema.json"
+            "${ALIST_URL}/dav${ALIST_PATH}/game-schema.json" \
+            && echo "✅ game-schema.json uploaded"
 
           # Upload example.json
-          curl -X PUT \
+          curl -f -X PUT \
             -u "${ALIST_USER}:${ALIST_PASS}" \
             -T examples/complete.json \
-            "${ALIST_URL}/dav${ALIST_PATH}/example.json"
-
-          echo "✅ Deployed to AList: ${ALIST_URL}${ALIST_PATH}"
+            "${ALIST_URL}/dav${ALIST_PATH}/example.json" \
+            && echo "✅ example.json uploaded"
