@@ -1,21 +1,12 @@
-name: Deploy Schema
+name: Deploy Schema to AList
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,21 +22,23 @@ jobs:
 
       - run: pnpm build
 
-      - name: Prepare Pages
+      - name: Upload to AList via WebDAV
+        env:
+          ALIST_URL: ${{ secrets.ALIST_URL }}
+          ALIST_USER: ${{ secrets.ALIST_USER }}
+          ALIST_PASS: ${{ secrets.ALIST_PASS }}
+          ALIST_PATH: ${{ secrets.ALIST_PATH }}
         run: |
-          mkdir -p _site
-          cp dist/game-schema.json _site/
-          cp examples/complete.json _site/example.json
-          echo '{"schemas":["game-schema.json"],"examples":["example.json"]}' > _site/index.json
+          # Upload game-schema.json
+          curl -X PUT \
+            -u "${ALIST_USER}:${ALIST_PASS}" \
+            -T dist/game-schema.json \
+            "${ALIST_URL}/dav${ALIST_PATH}/game-schema.json"
 
-      - uses: actions/upload-pages-artifact@v3
+          # Upload example.json
+          curl -X PUT \
+            -u "${ALIST_USER}:${ALIST_PASS}" \
+            -T examples/complete.json \
+            "${ALIST_URL}/dav${ALIST_PATH}/example.json"
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          echo "✅ Deployed to AList: ${ALIST_URL}${ALIST_PATH}"
