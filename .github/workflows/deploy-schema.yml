@@ -29,8 +29,12 @@ jobs:
           ALIST_PASS: ${{ secrets.ALIST_PASS }}
           ALIST_PATH: ${{ secrets.ALIST_PATH }}
         run: |
-          # Debug: print constructed URL (credentials masked)
           echo "Target: ${ALIST_URL}/dav${ALIST_PATH}/"
+
+          # Create directory first (ignore error if exists)
+          curl -X MKCOL \
+            -u "${ALIST_USER}:${ALIST_PASS}" \
+            "${ALIST_URL}/dav${ALIST_PATH}" || true
 
           # Upload game-schema.json
           curl -f -X PUT \
